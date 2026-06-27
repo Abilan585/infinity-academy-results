@@ -1,160 +1,66 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Marks Sheet Dashboard</title>
+    <title>Infinity Academy - Results Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Student's Marks Sheet Dashboard</h1>
-        
-        <div class="search-container">
-            <input type="text" id="searchBar" placeholder="Search for a student by name...">
+    <div class="portal-container">
+        <div class="search-card" id="inputCard">
+            <h2>Infinity Academy</h2>
+            <h3>First Term Examination - 2026</h3>
+            <p class="instruction">Please enter your Index Number to view your results sheet.</p>
+            
+            <input type="text" id="studentIndex" placeholder="Enter Index No. (e.g., INF6351)" autocomplete="off">
+            
+            <div class="button-group">
+                <button id="submitBtn" onclick="checkResults()">View Results</button>
+            </div>
+            <p id="errorMsg" class="error-text"></p>
         </div>
 
-        <div class="table-responsive">
-            <table id="marksTable">
+        <div id="resultCard" class="result-card hidden">
+            <div class="card-border-top">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
+            
+            <div class="academy-title">Infinity Academy</div>
+            <div class="exam-sub">First Term Examination<br>2026</div>
+            
+            <div class="student-meta">
+                <p><strong>Student Name :</strong> <span id="resName"></span></p>
+                <p><strong>Index No.    :</strong> <span id="resIndex"></span></p>
+            </div>
+            
+            <div class="divider">────────────────────────────</div>
+            <table class="marks-table">
                 <thead>
                     <tr>
-                        <th>Index No</th>
-                        <th>Student's Name</th>
-                        <th>Maths</th>
-                        <th>Science</th>
-                        <th>Tamil</th>
-                        <th>English</th>
-                        <th>History</th>
-                        <th>Total Marks</th>
-                        <th>Average</th>
-                        <th>Result</th>
-                        <th>Rank</th>
+                        <th>Subject</th>
+                        <th class="txt-right">Marks</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>INF6351</td>
-                        <td>U.Abishek</td>
-                        <td>35</td>
-                        <td>46</td>
-                        <td>46</td>
-                        <td>30</td>
-                        <td>54</td>
-                        <td>211</td>
-                        <td>42.2</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>INF6352</td>
-                        <td>K.Nilukka</td>
-                        <td>52</td>
-                        <td>62</td>
-                        <td>57</td>
-                        <td>14</td>
-                        <td>46</td>
-                        <td>231</td>
-                        <td>46.2</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>INF6353</td>
-                        <td>J.Nithiyakumar</td>
-                        <td>32</td>
-                        <td>38</td>
-                        <td>50</td>
-                        <td>19</td>
-                        <td>0</td>
-                        <td>139</td>
-                        <td>27.8</td>
-                        <td><span class="status fail">Fail</span></td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>INF6354</td>
-                        <td>V.Ragul</td>
-                        <td>50</td>
-                        <td>55</td>
-                        <td>65</td>
-                        <td>0</td>
-                        <td>51</td>
-                        <td>221</td>
-                        <td>44.2</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>INF6355</td>
-                        <td>S.Rukshanthini</td>
-                        <td>75</td>
-                        <td>74</td>
-                        <td>72</td>
-                        <td>24</td>
-                        <td>76</td>
-                        <td>321</td>
-                        <td>64.2</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>INF6356</td>
-                        <td>M.Sathithya</td>
-                        <td>65</td>
-                        <td>71</td>
-                        <td>75</td>
-                        <td>37</td>
-                        <td>77</td>
-                        <td>325</td>
-                        <td>65.0</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>INF6357</td>
-                        <td>L.Sageerthana</td>
-                        <td>52</td>
-                        <td>63</td>
-                        <td>75</td>
-                        <td>45</td>
-                        <td>79</td>
-                        <td>314</td>
-                        <td>62.8</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>INF6358</td>
-                        <td>S.Lakshan</td>
-                        <td>20</td>
-                        <td>43</td>
-                        <td>45</td>
-                        <td>18</td>
-                        <td>36</td>
-                        <td>162</td>
-                        <td>32.4</td>
-                        <td><span class="status fail">Fail</span></td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>INF6359</td>
-                        <td>S.Ladhurshan</td>
-                        <td>30</td>
-                        <td>45</td>
-                        <td>48</td>
-                        <td>30</td>
-                        <td>55</td>
-                        <td>208</td>
-                        <td>41.6</td>
-                        <td><span class="status pass">Pass</span></td>
-                        <td>-</td>
-                    </tr>
+                    <tr><td>Mathematics</td><td id="mMath" class="txt-right"></td></tr>
+                    <tr><td>Science</td><td id="mSci" class="txt-right"></td></tr>
+                    <tr><td>English</td><td id="mEng" class="txt-right"></td></tr>
+                    <tr><td>History</td><td id="mHist" class="txt-right"></td></tr>
+                    <tr><td>Tamil</td><td id="mTam" class="txt-right"></td></tr>
+                    <tr><td>ICT</td><td id="mIct" class="txt-right"></td></tr>
                 </tbody>
             </table>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
-</body>
-</html>
+            <div class="divider">────────────────────────────</div>
+            
+            <div class="totals-section">
+                <p><strong>Total      :</strong> <span id="resTotal"></span></p>
+                <p><strong>Average    :</strong> <span id="resAvg"></span></p>
+                <p><strong>Rank       :</strong> <span id="resRank"></span></p>
+            </div>
+            
+            <div id="congratsSection" class="congrats-text">🏆 Congratulations!</div>
+            <div class="divider">────────────────────────────</div>
+            
+            <div class="signature-section">
+                <p>Issued by</p>
+                <p class="sig-name">K.
