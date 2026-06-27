@@ -75,10 +75,44 @@ body {
 .marks-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .marks-table th { text-align: left; font-weight: bold; padding: 4px 0; }
 .marks-table td { padding: 5px 0; }
+.grade-weight { font-weight: bold; font-size: 16px; }
+.txt-center { text-align: center; }
 .txt-right { text-align: right; }
 
 .totals-section p { margin: 6px 0; font-size: 15px; }
 .congrats-text { text-align: center; font-weight: bold; margin: 15px 0; font-size: 16px; display: none; }
+
+/* Beautiful Status Color Boxes */
+.status-box-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pass-box {
+    display: inline-block;
+    background-color: #22c55e;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    padding: 10px 40px;
+    border-radius: 6px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+}
+
+.fail-box {
+    display: inline-block;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    padding: 10px 40px;
+    border-radius: 6px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
 
 .signature-section { margin-top: 20px; line-height: 1.4; font-size: 14px; }
 .sig-name { font-weight: bold; text-decoration: underline; margin: 15px 0 2px 0; }
